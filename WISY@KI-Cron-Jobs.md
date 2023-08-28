@@ -1,0 +1,73 @@
+# Klassifizierung Kompetenzniveau und ESCO-Skills
+/wisykisync?wisykiapikey={}&classifyLearningOutcome&userid={}
+
+## Parameter
+
+* wisykiapikey, string: Pflicht. API-Key der in den Portaleinstellungen hinterlegt ist.
+* userid, int: Pflicht. ID des Nutzers, der als modified_by in der DB eingetragen wird.
+* courseid, int: Optional. Wenn courseid gesetzt dann wird nur der Kurs mit dieser ID klassifiziert.
+* doCompLevel, 0 oder 1: Optional. Standard 1. Wenn 0, dann wird das CompLevel nicht bestimmt.
+* doESCO, 0 oder 1: Optional. Standard 1. Wenn 0, dann werden ESCO Kompetenzen nicht klassifiziert.
+* doEmbedding, 0 oder 1: Optional. Standard 1. Wenn 0, dann werden keine Embeddings für den Kurs generiert.
+* batchsize, int: Optional. Standardmäßig alle passenden Kurse. Ansonsten werden in zufälliger Reihenfolge eine fixe Menge von Kursen selektiert im Umfang von batchsize.
+* asSuggestion, 0 oder 1: Optional. Standard 0. Wenn 0 dann werden klassifizierte Kompetenzen direkt mit dem Kurs verbunden und so freigegeben. Wenn 1, dann werden Kompetenzen nur als Empfehlung mit Kursen verbunden. Redaktionelle Validierung über die Redaktionsmaske ist nötig um die Kompetenzen freizugeben.
+* strict, 0, 1, 2 oder 3: Optional. Standard 2. Bestimmt das Level der Zurückhaltung mit der Kompetenzen klassifiziert werden. 0 bedeutet so viele Kompetenzen wie möglich, 3 bedeutet wenige Kompetenzen mit hoher Genauigkeit.
+* minrequiredscore, float: Optional. Standard 0.7. Dieser Wert bestimmt die minimale nötige Sicherheit, mit der ein Kompetenzniveau vergeben werden soll. Liegt die Sicherheit der Niveauempfehlung darunter, dann wird kein Niveau vergeben.
+
+## Beschreibung
+
+Der Corn-Job nutzt den /chatsearcher Endpunkt um Kompetenzen basierend auf der Kursbeschreibung zu generieren.
+Dieser Endpunkt nutzt ein OPENAI Sprachmodell um die Lernziele aus dem Beschreibungstext zu extrahieren.
+Daher wird ein OPENAI API Key benötigt, um die voll Funktionalität des /chatsearcher Endpunktes nutzen zu können.
+Der API Key muss in der admin/config/config.inc.php folgendermaßen kofiguriert werden:
+
+```
+define('OPENAI_API_KEY', 'myopenapikey');
+```
+
+Wenn der API_Key nicht existiert, wird eine einfache Vektor-suche an der vollen Kursbeschreibung durchgeführt. 
+Die Vorteile /chatsearcher ohne API-Key zu nutzen sind, dass hierbei keine witeren Kosten anfallen und dass die Antwortzeit des Endpunktes wesentlich kürzer ist als mit LO-Extraktion. Dafür ist die Qualität der Ergebnisse in der Regel weniger passgenau.
+
+# Erstellung/Aktualisierung der Vektor-Embeddings
+/wisykisync?wisykiapikey={}&updateEmbeddings&userid={}
+
+## Parameter
+
+* wisykiapikey, string: Pflicht. API-Key der in den Portaleinstellungen hinterlegt ist.
+* userid, int: Pflicht. ID des Nutzers, der als modified_by in der DB eingetragen wird.
+* courseid, int: Optional. Wenn courseid gesetzt dann wird nur für den Kurs mit dieser ID ein Embedding generiert.
+* batchsize, int: Optional. Standardmäßig alle passenden Kurse. Ansonsten werden in zufälliger Reihenfolge eine fixe Menge von Kursen selektiert im Umfang von batchsize.
+
+Für die Generierung der KI-Kursempfehlungen anhand von semantischer Ähnlichkeit werden mittels eines Sprachmodells (InstructorXL) Vektor-Embeddings von den Kursdaten und den bekannten Nutzerinformationen erstellt und mittels Cosinus-Berechnung semantisch ähnlichsten Kurse berechnet. Die Erstellung der Vektor-Embeddings muss auf dem KI-Server durchgeführt werden, da hier das benötigte Sprachmodell installiert ist und im Arbeitsspeicher des KI-Servers am Leben gehalten werden kann. Zur Berechnung der Vektorembeddings müssen alle bekannten und nützlichen Kursinformationen an den KI-Server in Textform übermittelt werden. Da es ineffizient ist diese Datenmengen bei jeder Suche im Scout für jeden gefundenen Kurs an den Server zu übermitteln und wiederholt die selben Embeddings für die selben Kurse zu berechnen, wurde ein Cron-Job und eine neue Datenbanktabelle eingerichtet, um diesen Vorgang einmal vorzubereiten und die Embeddings persistent in der Datenbank zu speichern. So muss bei der suche nur das Nutzerprofil an den Server übermittelt werden, um dafür ein passendes Vektor-Embedding zurückzuliefern. Die Embeddings für die zu empfehlenden Kurse können direkt aus der datenbank geladen werden und die Cosinus-Berechung zur Bestimmung der passensten Kurse, kann direkt auf dem WISY-Server stattfinden. Dieses Vorgehen ist weitaus effizienter und spart etwa 15 bis 120 Sekunden pro Suche im Scout. Die Embeddings werden in einer neuen Datenbanktabelle namens "kurse_embedding" gespeichert. Folgender SQL Query erstellt die Tabelle inklusiver der benötigten Spalten:
+
+```
+CREATE TABLE kurse_embedding (
+  kurs_id int(11) NOT NULL,
+  embedding longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(embedding)),
+  date_modified datetime NOT NULL DEFAULT current_timestamp()
+)
+```
+
+Der CronJob frägt für alle Kurse die dem folgenden Statement entsprechen ein Vektor-Embedding vom KI-Server an und speichert diese in der Datenbank.
+
+```
+WHERE k.freigeschaltet IN (1, 4) -- Freigegebene oder dauerhafte Kurse
+AND (
+	-- Courses without embedding or with old embedding
+	ke.kurs_id IS NULL -- No embedding present
+	OR ke.date_modified < k.date_modified -- Embedding older than kurs
+)
+AND (
+	-- Courses that are relevant for the scout
+	(s.tag_eigenschaften IN (0, 524288, 1048576) AND s.tag_type = 0) -- Sachstichwort OR ESCO-Kompetenz OR ESCO-Tätigkeit
+	OR s.tag_id IN (288, 258, 107, 354, 350, 349) -- Sprachniveaus A1-C2
+)
+```
+
+
+# Empfohlenen Reihenfolge
+
+Die Reihenfolge, in welcher die Cron-Jobs aufgeruen werden sollten, gilt es zu beachten
+1. Kompetenzen und Niveaus klassifizieren: /wisykisync?wisykiapikey={}&classifyLearningOutcome&userid={}&batchsize={}
+2. Vektor-Embeddings generieren: /wisykisync?wisykiapikey={}&updateEmbeddings&userid={}
+3. Kurse und Datenbanken aktualisieren: /sync?apikey={}&kurseSlow
