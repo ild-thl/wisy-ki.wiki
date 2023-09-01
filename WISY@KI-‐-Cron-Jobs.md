@@ -70,10 +70,35 @@ AND (
 )
 ```
 
+# Aktualisierung der WISY@KI spezifischen Suchtabellen
 
-# Empfohlenen Reihenfolge zur anwednung der Cron-Jobs
+## Endpunkt
+
+/wisykisync?wisykiapikey={}&kurseSlow
+
+## Parameter
+
+* wisykiapikey, string: Pflicht. API-Key der in den Portaleinstellungen hinterlegt ist.
+
+## Beschreibung
+
+Dieser Sync Lauf ergänzt den normalen /sync?apikey={}&kurseSlow Job. Seine Aufgabe ist es alternativ zur Tabelle x_tags_freq eine x_scout_tags_freq Tabelle zu pflegen. In dieser Tabelle wird gezählt welche Stichworte wie oft bei Kursen vorkommen die nicht nur freigegeben und dauerhaft sind, sondern neu auch zu Kursen gehören, die entweder der Kategorie "Berufliche Bildung" oder "Sprache" angehören. Diese Tabelle wird benötigt, sodass im Scout nur Stichworte auswählbar sind für die es Kurse gibt, die für den Scout relevant sind.
+Dieser Job sollte immer dann ausgeführt werden, wenn sich die Stichworte von Kursen, die den Scout-relevanten Kategorien angehören mit Stichworten ergänzt wurden. Bestenfalls jede Nacht und nach jedem Aufruf des Jobs zur automatischen Kalssifikation von Kompetenzen und Niveaus.
+
+Wenn die Tabelle x_scout_tags_freq noch nicht existiert, kann diese mit folgendem Befehl angelegt werden:
+
+```
+CREATE TABLE `x_scout_tags_freq` (
+  `tag_id` int(11) NOT NULL,
+  `portal_id` int(11) NOT NULL,
+  `tag_freq` int(11) NOT NULL
+)
+```
+
+# Empfohlene Reihenfolge zur Anwendung der Cron-Jobs
 
 Die Reihenfolge, in welcher die Cron-Jobs aufgeruen werden sollten, gilt es zu beachten
 1. Kompetenzen und Niveaus klassifizieren: /wisykisync?wisykiapikey={}&classifyLearningOutcome&userid={}&batchsize={}
 2. Vektor-Embeddings generieren: /wisykisync?wisykiapikey={}&updateEmbeddings&userid={}
-3. Zum Schluss Suchtabellen aktualisieren: /sync?apikey={}&{kurseSlow oder kurseFast}
+4. Aktualisierung der Suchtabellen von x_kurse, x_tags, etc.: /sync?apikey={}&kurseSlow 
+5. Aktualisierung der Suchtabelle x_scout_tags_freq: /wisykisync?wisykiapikey={}&kurseSlow
