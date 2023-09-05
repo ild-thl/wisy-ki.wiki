@@ -15,6 +15,7 @@
 * asSuggestion, 0 oder 1: Optional. Standard 0. Wenn 0 dann werden klassifizierte Kompetenzen direkt mit dem Kurs verbunden und so freigegeben. Wenn 1, dann werden Kompetenzen nur als Empfehlung mit Kursen verbunden. Redaktionelle Validierung über die Redaktionsmaske ist nötig um die Kompetenzen freizugeben.
 * strict, 0, 1, 2 oder 3: Optional. Standard 2. Bestimmt das Level der Zurückhaltung mit der Kompetenzen klassifiziert werden. 0 bedeutet so viele Kompetenzen wie möglich, 3 bedeutet wenige Kompetenzen mit hoher Genauigkeit.
 * minrequiredscore, float: Optional. Standard 0.7. Dieser Wert bestimmt die minimale nötige Sicherheit, mit der ein Kompetenzniveau vergeben werden soll. Liegt die Sicherheit der Niveauempfehlung darunter, dann wird kein Niveau vergeben.
+* onlyBeruflich, 0 oder 1: Optional, Standard 1. Wenn 1 dann werden nur Kurse klassifiziert, die das Stichwort "Berufliche Bildung" haben. Wenn 0, wird nach anderen Kriterien gefiltert.
 
 ## Beschreibung
 
