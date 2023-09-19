@@ -48,11 +48,15 @@ Die Vorteile /chatsearcher ohne API-Key zu nutzen sind, dass hierbei keine witer
 Für die Generierung der KI-Kursempfehlungen anhand von semantischer Ähnlichkeit werden mittels eines Sprachmodells (InstructorXL) Vektor-Embeddings von den Kursdaten und den bekannten Nutzerinformationen erstellt und mittels Cosinus-Berechnung semantisch ähnlichsten Kurse berechnet. Die Erstellung der Vektor-Embeddings muss auf dem KI-Server durchgeführt werden, da hier das benötigte Sprachmodell installiert ist und im Arbeitsspeicher des KI-Servers am Leben gehalten werden kann. Zur Berechnung der Vektorembeddings müssen alle bekannten und nützlichen Kursinformationen an den KI-Server in Textform übermittelt werden. Da es ineffizient ist diese Datenmengen bei jeder Suche im Scout für jeden gefundenen Kurs an den Server zu übermitteln und wiederholt die selben Embeddings für die selben Kurse zu berechnen, wurde ein Cron-Job und eine neue Datenbanktabelle eingerichtet, um diesen Vorgang einmal vorzubereiten und die Embeddings persistent in der Datenbank zu speichern. So muss bei der suche nur das Nutzerprofil an den Server übermittelt werden, um dafür ein passendes Vektor-Embedding zurückzuliefern. Die Embeddings für die zu empfehlenden Kurse können direkt aus der datenbank geladen werden und die Cosinus-Berechung zur Bestimmung der passensten Kurse, kann direkt auf dem WISY-Server stattfinden. Dieses Vorgehen ist weitaus effizienter und spart etwa 15 bis 120 Sekunden pro Suche im Scout. Die Embeddings werden in einer neuen Datenbanktabelle namens "kurse_embedding" gespeichert. Folgender SQL Query erstellt die Tabelle inklusiver der benötigten Spalten:
 
 ```
-CREATE TABLE kurse_embedding (
-  kurs_id int(11) NOT NULL,
-  embedding longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(embedding)),
-  date_modified datetime NOT NULL DEFAULT current_timestamp()
-)
+CREATE TABLE `kurse_embedding` (
+  `kurs_id` int(11) NOT NULL,
+  `embedding` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `date_modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE `kurse_embedding`
+  ADD PRIMARY KEY (`kurs_id`),
+  ADD KEY `date_modified` (`date_modified`);
 ```
 
 Der CronJob frägt für alle Kurse die dem folgenden Statement entsprechen ein Vektor-Embedding vom KI-Server an und speichert diese in der Datenbank.
