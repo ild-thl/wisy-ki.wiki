@@ -31,11 +31,11 @@ define('OPENAI_API_KEY', 'myopenapikey');
 Wenn der API_Key nicht existiert, wird eine einfache Vektor-suche an der vollen Kursbeschreibung durchgeführt. 
 Die Vorteile /chatsearcher ohne API-Key zu nutzen sind, dass hierbei keine witeren Kosten anfallen und dass die Antwortzeit des Endpunktes wesentlich kürzer ist als mit LO-Extraktion. Dafür ist die Qualität der Ergebnisse in der Regel weniger passgenau.
 
-# Erstellung/Aktualisierung der Vektor-Embeddings
+# Erstellung/Aktualisierung der Vektor-Embeddings für Kurse
 
 ## Endpunkt
 
-/wisykisync?wisykiapikey={}&updateEmbeddings&userid={}
+/wisykisync?wisykiapikey={}&updateCourseEmbeddings&userid={}
 
 ## Parameter
 
@@ -45,7 +45,7 @@ Die Vorteile /chatsearcher ohne API-Key zu nutzen sind, dass hierbei keine witer
 * batchsize, int: Optional. Standardmäßig alle passenden Kurse. Ansonsten werden in zufälliger Reihenfolge eine fixe Menge von Kursen selektiert im Umfang von batchsize.
 
 ## Beschreibung
-Für die Generierung der KI-Kursempfehlungen anhand von semantischer Ähnlichkeit werden mittels eines Sprachmodells (InstructorXL) Vektor-Embeddings von den Kursdaten und den bekannten Nutzerinformationen erstellt und mittels Cosinus-Berechnung semantisch ähnlichsten Kurse berechnet. Die Erstellung der Vektor-Embeddings muss auf dem KI-Server durchgeführt werden, da hier das benötigte Sprachmodell installiert ist und im Arbeitsspeicher des KI-Servers am Leben gehalten werden kann. Zur Berechnung der Vektorembeddings müssen alle bekannten und nützlichen Kursinformationen an den KI-Server in Textform übermittelt werden. Da es ineffizient ist diese Datenmengen bei jeder Suche im Scout für jeden gefundenen Kurs an den Server zu übermitteln und wiederholt die selben Embeddings für die selben Kurse zu berechnen, wurde ein Cron-Job und eine neue Datenbanktabelle eingerichtet, um diesen Vorgang einmal vorzubereiten und die Embeddings persistent in der Datenbank zu speichern. So muss bei der suche nur das Nutzerprofil an den Server übermittelt werden, um dafür ein passendes Vektor-Embedding zurückzuliefern. Die Embeddings für die zu empfehlenden Kurse können direkt aus der datenbank geladen werden und die Cosinus-Berechung zur Bestimmung der passensten Kurse, kann direkt auf dem WISY-Server stattfinden. Dieses Vorgehen ist weitaus effizienter und spart etwa 15 bis 120 Sekunden pro Suche im Scout. Die Embeddings werden in einer neuen Datenbanktabelle namens "kurse_embedding" gespeichert. Folgender SQL Query erstellt die Tabelle inklusiver der benötigten Spalten:
+Für die Generierung der KI-Kursempfehlungen anhand von semantischer Ähnlichkeit werden mittels eines Sprachmodells (instructor-large) Vektor-Embeddings von den Kursdaten und den bekannten Nutzerinformationen erstellt und mittels Cosinus-Berechnung semantisch ähnlichsten Kurse berechnet. Die Erstellung der Vektor-Embeddings muss auf dem KI-Server durchgeführt werden, da hier das benötigte Sprachmodell installiert ist und im Arbeitsspeicher des KI-Servers am Leben gehalten werden kann. Zur Berechnung der Vektorembeddings müssen alle bekannten und nützlichen Kursinformationen an den KI-Server in Textform übermittelt werden. Da es ineffizient ist diese Datenmengen bei jeder Suche im Scout für jeden gefundenen Kurs an den Server zu übermitteln und wiederholt die selben Embeddings für die selben Kurse zu berechnen, wurde ein Cron-Job und eine neue Datenbanktabelle eingerichtet, um diesen Vorgang einmal vorzubereiten und die Embeddings persistent in der Datenbank zu speichern. So muss bei der suche nur das Nutzerprofil an den Server übermittelt werden, um dafür ein passendes Vektor-Embedding zurückzuliefern. Die Embeddings für die zu empfehlenden Kurse können direkt aus der datenbank geladen werden und die Cosinus-Berechung zur Bestimmung der passensten Kurse, kann direkt auf dem WISY-Server stattfinden. Dieses Vorgehen ist weitaus effizienter und spart etwa 15 bis 120 Sekunden pro Suche im Scout. Die Embeddings werden in einer neuen Datenbanktabelle namens "kurse_embedding" gespeichert. Folgender SQL Query erstellt die Tabelle inklusiver der benötigten Spalten:
 
 ```
 CREATE TABLE `kurse_embedding` (
@@ -73,6 +73,36 @@ AND (
 	(s.tag_eigenschaften IN (0, 524288, 1048576) AND s.tag_type = 0) -- Sachstichwort OR ESCO-Kompetenz OR ESCO-Tätigkeit
 	OR s.tag_id IN (288, 258, 107, 354, 350, 349) -- Sprachniveaus A1-C2
 )
+```
+# Erstellung/Aktualisierung der Vektor-Embeddings für ESCO-Kompetenze
+
+## Endpunkt
+
+/wisykisync?wisykiapikey={}&updateTagEmbeddings&userid={}
+
+## Parameter
+
+* wisykiapikey, string: Pflicht. API-Key der in den Portaleinstellungen hinterlegt ist.
+* userid, int: Pflicht. ID des Nutzers, der als modified_by in der DB eingetragen wird.
+* tagid, int: Optional. Wenn tagid gesetzt dann wird nur für diesen Tag mit dieser ID ein Embedding generiert.
+* batchsize, int: Optional. Standardmäßig alle passenden Tags. Ansonsten werden in zufälliger Reihenfolge eine fixe Menge von Tags selektiert im Umfang von batchsize.
+
+## Beschreibung
+Für die sortierung von berufsspezifischen Kompetenzen nach semantischer Passung werden mittels eines Sprachmodells (instructo-large) Vektor-Embeddings von den Stichworten erstellt und mittels Cosinus-Berechnung semantisch ähnlichsten Tags berechnet. Die Embeddings werden in einer neuen Datenbanktabelle namens "scout_stichwoerter" gespeichert. Folgender SQL Query erstellt die Tabelle inklusiver der benötigten Spalten:
+
+```
+CREATE TABLE `scout_stichwoerter` (
+  `stichwort_id` int(11) NOT NULL,
+  `embedding` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `search_count` INT NOT NULL DEFAULT 0
+  `date_modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_german1_ci;
+
+--
+-- Indexes for table `scout_stichwoerter`
+--
+ALTER TABLE `scout_stichwoerter`
+  ADD PRIMARY KEY (`stichwort_id`);
 ```
 
 # Aktualisierung der WISY@KI spezifischen Suchtabellen
@@ -104,6 +134,7 @@ CREATE TABLE `x_scout_tags_freq` (
 
 Die Reihenfolge, in welcher die Cron-Jobs aufgeruen werden sollten, gilt es zu beachten
 1. Kompetenzen und Niveaus klassifizieren: /wisykisync?wisykiapikey={}&classifyLearningOutcome&userid={}&batchsize={}
-2. Vektor-Embeddings generieren: /wisykisync?wisykiapikey={}&updateEmbeddings&userid={}
+2. Vektor-Embeddings für Kurse generieren: /wisykisync?wisykiapikey={}&updateCourseEmbeddings&userid={}
+3. Vektor-Embeddings für ESCO-Stichworte generieren: /wisykisync?wisykiapikey={}&updateTagEmbeddings&userid={}
 4. Aktualisierung der Suchtabellen von x_kurse, x_tags, etc.: /sync?apikey={}&kurseSlow 
 5. Aktualisierung der Suchtabelle x_scout_tags_freq: /wisykisync?wisykiapikey={}&kurseSlow
