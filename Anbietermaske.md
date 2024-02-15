@@ -27,8 +27,8 @@ In der folgenden Tabelle werden die Parameter und ob diese Bereits ein Basic Tex
 | Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
 | --- | --- | --- |
 | useredit.kategorieBK |  | X | 
-| useredit.kategorieBK |  | X | 
-| useredit.kategorieBK |  | X | 
+| useredit.kategorieSK |  | X | 
+| useredit.kategorieAK |  | X | 
 
 ### Anbietermaske Titel
 ;Beispielt-Texte im Eingabefeld
