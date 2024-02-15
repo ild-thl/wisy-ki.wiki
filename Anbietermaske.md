@@ -5,11 +5,15 @@ In dieser Dokumentation werden die neuen Möglichkeiten für die Parameteranpass
 Parameter-Bezeichnung= Eigenen Text hier!
 ```
 
-In Bereichen, in denen ein Portal keinen Text haben möchte, muss der entsprechende Parameter ebenfalls aufgerufen und leer gesetzt werden. ```
+In Bereichen, in denen ein Portal keinen Text haben möchte, muss der entsprechende Parameter ebenfalls aufgerufen und leer gesetzt werden.
+ 
+```
 Parameter-Bezeichnung=
 ```
 
 In der folgenden Tabelle werden die Parameter und ob diese Bereits ein Basic Text haben oder gesetzt werden müssen.
+
+
 
 ### Anbietermaske Kategorie 
 ;Beispiel-Texte zur der Hilfe
