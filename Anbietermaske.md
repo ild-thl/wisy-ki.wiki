@@ -18,13 +18,13 @@ In der folgenden Tabelle werden die Parameter und ob diese Bereits ein Basic Tex
 ### Anbietermaske Kategorie 
 ;Beispiel-Texte zur der Hilfe
 
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.kategoriehelp | X |  | 
 
 
 ;Beispiel-Texte zu der jeweiligen Kategorie
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.kategorieBK |  | X | 
 | useredit.kategorieSK |  | X | 
@@ -32,24 +32,24 @@ In der folgenden Tabelle werden die Parameter und ob diese Bereits ein Basic Tex
 
 ### Anbietermaske Titel
 ;Beispielt-Texte im Eingabefeld
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.courseTitlePH | X |  | 
 
 ### Anbietermaske Beschreibung
 ;Beispielt-Texte im Eingabefeld
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.courseDesciptionExample | X |  | 
 
 ### Anbietermaske Lernziel
 ;Beispielt-Texte zur Hilfe
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.learninggoalhelp | X |  | 
 
 ;Beispielt-Texte im Eingabefeld
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.learninggoalExample | X |  | 
 
@@ -60,12 +60,12 @@ In der folgenden Tabelle werden die Parameter und ob diese Bereits ein Basic Tex
 | useredit.courseTopicStatus | useredit.courseTopicStatus=1 |
 
 ;Beispielt-Texte zur Hilfe
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.courseTopichelp | X |  | 
 
 ;Beispielt-Texte zu Allgemeinen-, Hauptthema- und Unterthemafragen
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.courseTopicQuestion | X |  | 
 | useredit.courseMainTopicQuestion | X |  | 
@@ -73,7 +73,7 @@ In der folgenden Tabelle werden die Parameter und ob diese Bereits ein Basic Tex
 
 ### Anbietermaske Niveaustufe
 ;Beispielt-Texte zur Hauptfrage und Niveaustufenbezeichnungen und Empfehlungestext
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.niveaustufenfrage | X |  | 
 | useredit.niveauA | X |  | 
@@ -88,12 +88,12 @@ In der folgenden Tabelle werden die Parameter und ob diese Bereits ein Basic Tex
 | useredit.keywordSuggestionStatus | useredit.keywordSuggestionStatus=1 |
 
 ;Beispielt-Texte zur Hilfe
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.keywordSuggestionhelp | X |  |
 
 ;Beispielt-Texte für Stichwörter, Kompetenzen und Auto. Generierung von Kompetenzen
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.keywordSuggestionExample | X |  |
 | useredit.keywordSuggestionEscoExample | X |  |
@@ -101,23 +101,23 @@ In der folgenden Tabelle werden die Parameter und ob diese Bereits ein Basic Tex
 
 ### Anbietermaske Lernform/Unterrichtsart
 ;Beispielt-Texte zur Hilfe
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.learningformhelp | X |  | 
 
 ;Beispielt-Texte zur Frage
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.learningformQuestion | X |  | 
 
 ### Anbietermaske Förderungen
 ;Beispielt-Texte zur Hilfe
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.fundinghelp | X |  | 
 
 ;Beispielt-Texte zur Frage
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.fundingQuestion | X |  | 
 
