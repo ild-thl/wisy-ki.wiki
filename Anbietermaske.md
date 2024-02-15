@@ -28,3 +28,88 @@ In dieser Dokumentation werden die neuen Möglichkeiten für die Parameteranpass
 | Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
 | --- | --- | --- |
 | useredit.courseDesciptionExample | X |  | 
+
+### Anbietermaske Lernziel
+;Beispielt-Texte zur Hilfe
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| --- | --- | --- |
+| useredit.learninggoalhelp | X |  | 
+
+;Beispielt-Texte im Eingabefeld
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| --- | --- | --- |
+| useredit.learninggoalExample | X |  | 
+
+### Anbietermaske Thema
+;Thema Ein-/Ausschalten
+| Parameter-Bezeichnung | Einschalten |
+| --- | --- | --- |
+| useredit.courseTopicStatus | useredit.courseTopicStatus=1 |
+
+;Beispielt-Texte zur Hilfe
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| --- | --- | --- |
+| useredit.courseTopichelp | X |  | 
+
+;Beispielt-Texte zu Allgemeinen-, Hauptthema- und Unterthemafragen
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| --- | --- | --- |
+| useredit.courseTopicQuestion | X |  | 
+| useredit.courseMainTopicQuestion | X |  | 
+| useredit.courseSubTopicQuestion | X |  | 
+
+### Anbietermaske Niveaustufe
+;Beispielt-Texte zur Hauptfrage und Niveaustufenbezeichnungen und Empfehlungestext
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| --- | --- | --- |
+| useredit.niveaustufenfrage | X |  | 
+| useredit.niveauA | X |  | 
+| useredit.niveauB | X |  | 
+| useredit.niveauC | X |  | 
+| useredit.recommandationtxt | X |  | 
+
+### Anbietermaske Stichwortvorschläge
+;Thema Ein-/Ausschalten
+| Parameter-Bezeichnung | Einschalten |
+| --- | --- | --- |
+| useredit.keywordSuggestionStatus | useredit.keywordSuggestionStatus=1 |
+
+;Beispielt-Texte zur Hilfe
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| --- | --- | --- |
+| useredit.keywordSuggestionhelp | X |  |
+
+;Beispielt-Texte für Stichwörter, Kompetenzen und Auto. Generierung von Kompetenzen
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| --- | --- | --- |
+| useredit.keywordSuggestionExample | X |  |
+| useredit.keywordSuggestionEscoExample | X |  |
+| useredit.keywordSuggestionEscoQuestion | X |  |
+
+### Anbietermaske Lernform/Unterrichtsart
+;Beispielt-Texte zur Hilfe
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| --- | --- | --- |
+| useredit.learningformhelp | X |  | 
+
+;Beispielt-Texte zur Frage
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| --- | --- | --- |
+| useredit.learningformQuestion | X |  | 
+
+### Anbietermaske Förderungen
+;Beispielt-Texte zur Hilfe
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| --- | --- | --- |
+| useredit.fundinghelp | X |  | 
+
+;Beispielt-Texte zur Frage
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
+| --- | --- | --- |
+| useredit.fundingQuestion | X |  | 
+
+### Anbietermaske Nachricht an Redaktion
+;Thema Ein-/Ausschalten
+| Parameter-Bezeichnung | Einschalten |
+| --- | --- | --- |
+| useredit.nachrichtRedaktion | useredit.nachrichtRedaktion=1 |
