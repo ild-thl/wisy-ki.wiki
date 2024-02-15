@@ -4,10 +4,6 @@ In dieser Dokumentation werden die neuen Möglichkeiten für die Parameteranpass
 
 | ;Anbietermaske Kategorie |
 | ;Beispiel-Texte zur der Hilfe |
+| --- | --- |
 | Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Test muss gesetzt werden |
 | useredit.kategoriehelp | X | X | 
-
-| Command | Description |
-| --- | --- |
-| `git status` | List all *new or modified* files |
-| `git diff` | Show file differences that **haven't been** staged |
