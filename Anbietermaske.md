@@ -1,0 +1,1 @@
+Anbietermaske WISY@KI Parametereinstellungsmöglichkeiten
