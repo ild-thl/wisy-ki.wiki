@@ -11,7 +11,7 @@ In Bereichen, in denen ein Portal keinen Text haben möchte, muss der entspreche
 Parameter-Bezeichnung=
 ```
 
-In der folgenden Tabelle werden die Parameter und ob diese Bereits ein Basic Text haben oder gesetzt werden müssen.
+In der folgenden Tabellen werden die Parameter und ob diese Bereits ein Basic Text haben oder gesetzt werden müssen gezeigt.
 
 
 
@@ -126,3 +126,9 @@ In der folgenden Tabelle werden die Parameter und ob diese Bereits ein Basic Tex
 | Parameter-Bezeichnung | Einschalten |
 | --- | --- |
 | useredit.nachrichtRedaktion | useredit.nachrichtRedaktion=1 |
+
+### Anbietermaske Durchführung 
+;Durchführungs-URL Button-Bezeichnung für die Anbieter festlegen
+| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
+| --- | --- | --- |
+| useredit.KursUrlTitel| X |  | 
