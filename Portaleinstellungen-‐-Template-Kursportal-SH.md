@@ -34,10 +34,6 @@ useredit.kategorieBK = (Bsp.: Pflege, Excel-Grundlagen, etc.)
 useredit.kategorieSK = (Bsp.: Englisch, Französisch, Deutsch, etc.)
 useredit.kategorieAK = (Bsp.: Yoga, Sport, etc.)
 
-useredit.courseDesciptionExample = Beschreiben Sie ihren Kurs genau wie möglich, bitte.
-
-useredit.keywordSuggestionStatus = 0
-
 
 ; Positive-Liste Förderungen: 16311 - Aktivierungsgutschein, 2827 - BAföG (Meister Techniker u.a.), 2826 - BAföG (Schüler), 16851 - BAföG (Studenten), 3207 - Bildungsgutschein, 1 - Bildungsurlaub, 831461 - DeuFöV, 9774 - Integrationskurs, 846831 - Integrationskurs für Zweitschriftlernende, 7093 - Integrationskurs (Intensivkurs), 20371 - Integrationskurs (mit Alphabetisierung), 7094 - Integrationskurs (zu speziellem Förderbedarf), 7074 - Orientierungskurs, 628 - Rehabilitation
 
@@ -45,11 +41,6 @@ useredit.keywordSuggestionStatus = 0
 useredit.foerderungen = 16311, 2827, 2826, 16851, 3207, 1, 9774, 628
 useredit.foerderungenhelp =
 useredit.foerderungenfrage = Kann Ihr Kurs von einem  Förderprogramm gefördert werden?
-
-useredit.kursfoerderung = Fördernavigator | https://weiterbilden-sh.de/foerdernavigator/, Aufstiegsfortbildungsförderungsgesetz | g2224, Bildungsfreistellung (Bildungsurlaub) | g2257, Bildungsgutschein (Arbeitsagentur) | g2255, Qualifizierungsoffensive WEITERBILDUNG! | g13501, Weiterbildungsbonus SH | g3337
-
-useredit.kursberatung = Weiterbildungsberatung für Bürger/innen | https://weiterbilden-sh.de/standorte-und-kontakte/, Bundesagentur für Arbeit - Berufsberatung im Erwerbsleben | https://www.arbeitsagentur.de/vor-ort/hamburg/berufsberatung-erwerbsleben, Alphabetisierung - Informations- und Beratungsstellen in SH | https://www.vhs-sh.de/thema/grundbildung/, Beratungsstellen FRAU & BERUF-berufliche Beratung für Frauen | https://www.frau-und-beruf-sh.de/unser-angebot-fuer-sie-1/, Informationen zum Fachkräfteeinwanderungsgesetz | g14261
-
 
 ; Positiv-Liste Unterrichtsart: 7430 - Blended Learning, 806311 - E-Learning, 28351 - Exkursion, 7720 - Fernstudium, 17261 - Präsenzunterricht, 5469 - Sprachreisen, 1472 - Studienreisen, 3101 - Vortrag, 7639 - Web-Seminar, 858701 - Hybrid Learning
 
@@ -66,7 +57,7 @@ useredit.lernformhelp = Wählen Sie die Lernform Ihres Angebots aus.
 useredit.lernformfrage = In welcher Lernform wird Ihr Kurs durchgeführt?
 
 ;Anbietermaske Niveaustufen
-useredit.niveaustufenfrage = Welches Kompetenzniveau erlangen die Teilnehmenden nach Abschluss Ihres Kurses?
+;useredit.niveaustufenfrage = Welches Kompetenzniveau erlangen die Teilnehmenden nach Abschluss Ihres Kurses?
 
 ;Anbietermaske Kurs-Url-Titelbezeichnung
 useredit.KursUrlTitel = Hier Anmelden
@@ -81,6 +72,12 @@ useredit.unterrichtsartenspeichern = 0
 
 ;Vom Anbieter Stichwoerter vergeben
 useredit.stichwoerter = 14, 15, 16
+
+;kursansicht-kachel Förderungen
+useredit.kursfoerderung = Fördernavigator | https://weiterbilden-sh.de/foerdernavigator/, Aufstiegsfortbildungsförderungsgesetz | g2224, Bildungsfreistellung (Bildungsurlaub) | g2257, Bildungsgutschein (Arbeitsagentur) | g2255, Qualifizierungsoffensive WEITERBILDUNG! | g13501, Weiterbildungsbonus SH | g3337
+
+;kursansicht-kachel Beratungsstellen
+useredit.kursberatung = Weiterbildungsberatung für Bürger/innen | https://weiterbilden-sh.de/standorte-und-kontakte/, Bundesagentur für Arbeit - Berufsberatung im Erwerbsleben | https://www.arbeitsagentur.de/vor-ort/hamburg/berufsberatung-erwerbsleben, Alphabetisierung - Informations- und Beratungsstellen in SH | https://www.vhs-sh.de/thema/grundbildung/, Beratungsstellen FRAU & BERUF-berufliche Beratung für Frauen | https://www.frau-und-beruf-sh.de/unser-angebot-fuer-sie-1/, Informationen zum Fachkräfteeinwanderungsgesetz | g14261
 
 ;useredit.loginmsg=<br><h3>Willkommen im internen Bereich f&uuml;r Weiterbildungsanbieter!</h3> <br><b>Sch&ouml;n, dass Sie sich entschieden haben, Ihre Kursdaten online zu aktualisieren!</b><br><br><b>Aktualisierung: </b>Termine, Preise und Kursbeschreibungen können Sie online mit sofortiger Wirkung aktualisieren. <br><b>Neue Weiterbildungsangebote:</b> Legen Sie neue Kurse an, sind diese im Status "In Vorbereitung" und vorerst nicht im Portal sichtbar. Die Freischaltung durch die Datenredaktion erfolgt am nächsten Arbeitstag, daraufhin sind die Kurse in der Kurssuche auffindbar.<br><br><b>Eine Anleitung zur Online-Datenpflege</b> finden Sie hier als <a href="/files/sh/onlinedatenpflege.pdf" target="_blank">PDF-Download</a>.<br><br><b>Kein Passwort?</b> Sie können ein neues Passwort über die "Passwort-Vergessen"-Funktion erhalten.<br><br><b>Weitere Fragen?</b> Kontaktieren Sie uns unter 04101 / 80 89-0 oder per E-Mail <a href="mailto:kursportal@vhs-pinneberg.de">kursportal@vhs-pinneberg.de</a>. <br><br>
 ```
