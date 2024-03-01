@@ -46,7 +46,7 @@ useredit.foerderungen = 16311, 2827, 2826, 16851, 3207, 1, 9774, 628
 useredit.foerderungenhelp =
 useredit.foerderungenfrage = Kann Ihr Kurs von einem  Förderprogramm gefördert werden?
 
-useredit.kursfoerderung = Fördernavigator | https://weiterbilden-sh.de/foerdernavigator/, Aufstiegsfortbildungsförderungsgesetz | g2224, Bildungsfreistellung(Bildungsurlaub) | g2257, Bildungsgutschein (Arbeitsagentur) | g2255, Qualifizierungsoffensive WEITERBILDUNG! | g13501, Weiterbildungsbonus SH | g3337
+useredit.kursfoerderung = Fördernavigator | https://weiterbilden-sh.de/foerdernavigator/, Aufstiegsfortbildungsförderungsgesetz | g2224, Bildungsfreistellung (Bildungsurlaub) | g2257, Bildungsgutschein (Arbeitsagentur) | g2255, Qualifizierungsoffensive WEITERBILDUNG! | g13501, Weiterbildungsbonus SH | g3337
 
 useredit.kursberatung = Weiterbildungsberatung für Bürger/innen | https://weiterbilden-sh.de/standorte-und-kontakte/, Bundesagentur für Arbeit - Berufsberatung im Erwerbsleben | https://www.arbeitsagentur.de/vor-ort/hamburg/berufsberatung-erwerbsleben, Alphabetisierung - Informations- und Beratungsstellen in SH | https://www.vhs-sh.de/thema/grundbildung/, Beratungsstellen FRAU & BERUF-berufliche Beratung für Frauen | https://www.frau-und-beruf-sh.de/unser-angebot-fuer-sie-1/, Informationen zum Fachkräfteeinwanderungsgesetz | g14261
 
