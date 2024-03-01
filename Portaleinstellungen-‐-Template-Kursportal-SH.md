@@ -39,8 +39,6 @@ useredit.kategorieAK = (Bsp.: Yoga, Sport, etc.)
 
 ;useredit.foerderungen = 16311, 2827, 2826, 16851, 3207, 1, 831461, 9774, 846831, 7093, 20371, 7094, 7074, 628
 useredit.foerderungen = 16311, 2827, 2826, 16851, 3207, 1, 9774, 628
-useredit.foerderungenhelp =
-useredit.foerderungenfrage = Kann Ihr Kurs von einem  Förderprogramm gefördert werden?
 
 ; Positiv-Liste Unterrichtsart: 7430 - Blended Learning, 806311 - E-Learning, 28351 - Exkursion, 7720 - Fernstudium, 17261 - Präsenzunterricht, 5469 - Sprachreisen, 1472 - Studienreisen, 3101 - Vortrag, 7639 - Web-Seminar, 858701 - Hybrid Learning
 
@@ -53,8 +51,8 @@ useredit.themaunterfrage = Die angezeigten Unterkategorien variieren je nach gew
 
 ;Alle Lernformen im Thesaurus
 useredit.lernform = 1472, 3101, 5464, 5469, 7430, 7639, 7720, 7721, 17261, 28351, 805111, 806311, 858701, 852931, 860931
-useredit.lernformhelp = Wählen Sie die Lernform Ihres Angebots aus.
-useredit.lernformfrage = In welcher Lernform wird Ihr Kurs durchgeführt?
+;useredit.lernformhelp = Wählen Sie die Lernform Ihres Angebots aus.
+;useredit.lernformfrage = In welcher Lernform wird Ihr Kurs durchgeführt?
 
 ;Anbietermaske Niveaustufen
 ;useredit.niveaustufenfrage = Welches Kompetenzniveau erlangen die Teilnehmenden nach Abschluss Ihres Kurses?
