@@ -23,11 +23,8 @@ scout.logo = files/sh/responsiv/img/kursportal-sh-logo.png
 ; In der Datei die bei scout.js genannt wird, kann das Standard-Verhalten des Scouts überschrieben werden, zum Beispiel um eizustellen welche Art von Schritten je Pfad angezeigt werden.
 scout.js = files/sh/module/2022/custom_scout.js
 
-; Die neue Anbietermaske benötigt zusätzlich folgende Javascript Datei. /files/sh/module/2022/wisy-anbietermaske.js 
-head.js = //f1-eu.readspeaker.com/script/10065/webReader/webReader.js?pids=wr, /files/sh/js/portal.js, /files/sh/module/2022/wisy-anbietermaske.js
-; /files/sh/responsiv/responsiv-wisyki.css baut auf /files/sh/responsiv/responsiv.css auf und erweitert diese um CSS-Eigenschaften für die Anpassung der Kursübersichtsseiten an den WISY@KI Scout und für das Styling der neuen Features wie den Beratungs und Fördermöglichkeitlinks in der Kursübersicht.
-; /files/sh/module/2022/wisy-anbietermaske.css enthält Anpassungen für die WISY@KI Anbietermaske.
-head.css = /files/sh/responsiv/responsiv-wisyki.css, /files/sh/module/2022/wisy-anbietermaske.css
+; /files/sh/responsiv/responsiv-wisyki.css baut auf /files/sh/responsiv/responsiv.css auf und erweitert diese um CSS-Eigenschaften für die Anpassung der Kursübersichtsseiten an den SH-WISY@KI Scout und für das Styling der neuen Features wie den Beratungs und Fördermöglichkeitlinks in der Kursübersicht.
+head.css = /files/sh/responsiv/responsiv.css, /files/sh/responsiv/responsiv-wisyki.css
 
 ; Einstellungen für die Anbietermaske
 useredit.kategorieBK = (Bsp.: Pflege, Excel-Grundlagen, etc.)
