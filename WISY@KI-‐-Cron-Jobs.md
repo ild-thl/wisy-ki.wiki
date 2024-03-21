@@ -134,7 +134,6 @@ CREATE TABLE `x_scout_tags_freq` (
 
 Die Reihenfolge, in welcher die Cron-Jobs aufgeruen werden sollten, gilt es zu beachten
 1. Kompetenzen und Niveaus klassifizieren: /wisykisync?wisykiapikey={}&classifyLearningOutcome&userid={}&batchsize={}
-2. Vektor-Embeddings für Kurse generieren: /wisykisync?wisykiapikey={}&updateCourseEmbeddings&userid={}
-3. Vektor-Embeddings für ESCO-Stichworte generieren: /wisykisync?wisykiapikey={}&updateTagEmbeddings&userid={}
-4. Aktualisierung der Suchtabellen von x_kurse, x_tags, etc.: /sync?apikey={}&kurseSlow 
-5. Aktualisierung der Suchtabelle x_scout_tags_freq: /wisykisync?wisykiapikey={}&kurseSlow
+2. Vektor-Embeddings für Stichworte generieren: /wisykisync?wisykiapikey={}&updateTagEmbeddings&userid={}
+3. Aktualisierung der Suchtabellen von x_kurse, x_tags, etc.: /sync?apikey={}&kurseFast oder /sync?apikey={}&kurseSlow
+4. Aktualisierung der Suchtabelle x_scout_tags_freq: /wisykisync?wisykiapikey={}&kurseSlow
