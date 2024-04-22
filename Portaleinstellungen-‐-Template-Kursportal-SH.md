@@ -3,19 +3,45 @@
 Die nachfolgenden Portaleinstellungen wurden in dieser Form im Testsystem für das Kursportal SH eingesetzt um das Portal für den Einsatz der neuen WISY@KI Features vorzubereiten, und können als template dienen um ein neues Portal einzurichten. Die gezeigten Features enthalten nur diejenigen Einstellungen die für die WISY@KI Features relevant sind. Für das einrichten eines komplett neuen Portal werden eventuell weitere Einstellungen benötigt.
 
 ```
+; --- Allgemeinses
 ; Aktiviere den WISY@KI Kern.
 core=ki
-
-; WISY@KI Redaktionsmasken Einstellungen.
-wisyki=100
-minrel=0.2
-maxpop=10
-kibot=2
 
 ; API-Key für die Durchführung von Cron-Jobs wie der maschinellen Annotation von Kompetenzen.
 wisykiapikey=8lFbHdfWiVJvV4XA2o7RZPDioIwq9sWv
 
 ;portal.inframe = 1 fuer Invite-Toolcheck
+
+; Die ESCO-Version die als Basis für Autocomplete-Empfehlungen dienen soll.
+esco.version = v1.1.2
+
+; --- WISY@KI Redaktionsmasken Einstellungen.
+wisyki=100
+minrel=0.2
+maxpop=10
+kibot=2
+
+; --- WISY@KI - Account
+account = 0
+account_url = https://invite.wb-hessen.de/account/
+account_apikey = X0IDXFub061ASd9tpvYZ4U1gCE721
+
+; --- Scout-Einstellungen
+
+; Kursempfehlungen
+scout.suggestMostSkillMatches = 1
+scout.suggestTopClusterMatches = 1
+scout.suggestMostRelevantMatches = 1
+; scout.relevantCourseCutoff hat nur eine Wirkung wenn scout.suggestMostRelevantMatches = 1
+; Kurse mit einem niedrigeren Relevanz-Wert, sind keine Kandidaten für die KI-Kursempfehlung
+scout.relevantCourseCutoff = 0.83
+scout.maxCourseSuggestions = 10
+
+; Glossareinträge, die im Footer des Scouts dargestellt werden können. Nur ggesetzte Parameter werden dargestellt.
+scout.impressum = g2208
+scout.datenschutz = g11791
+scout.agb = g7831
+scout.showOpenCookieButton = 1
 
 ; scout.logo muss mit einem gültigen Pfad zu einem Logo definiert werden, das im Scout Header dargestellt wird.
 scout.logo = files/sh/responsiv/img/kursportal-sh-logo.png
