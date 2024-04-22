@@ -36,6 +36,11 @@ scout.suggestMostRelevantMatches = 1
 ; Kurse mit einem niedrigeren Relevanz-Wert, sind keine Kandidaten für die KI-Kursempfehlung
 scout.relevantCourseCutoff = 0.83
 scout.maxCourseSuggestions = 10
+; Wenn scout.maxSearchResults > 0, dann werden Ergebnislisten ab dieser Anzahl abgeschnitten und ein Link zur erweiterten Suche wird eingeblendet.
+scout.maxSearchResults = 10
+
+; Anzahl der initial maximal angezeigten Tätigkeitesskills.
+scout.occupationSkillsCount = 10
 
 ; Glossareinträge, die im Footer des Scouts dargestellt werden können. Nur ggesetzte Parameter werden dargestellt.
 scout.impressum = g2208
