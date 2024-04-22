@@ -13,7 +13,11 @@ Parameter-Bezeichnung=
 
 In der folgenden Tabellen werden die Parameter und ob diese Bereits ein Basic Text haben oder gesetzt werden müssen gezeigt.
 
-
+### Anbietermaske Stichwortvorschläge direkt ohne Redaktion speichern
+;Stichwortvorschläge direkt ohne Redaktion speichern
+| Parameter-Bezeichnung | direkt speichern | redaktion schaut drauf |
+| --- | --- |
+| useredit.suggestionKompetenzen | useredit.suggestionKompetenzen=0 | useredit.suggestionKompetenzen=1 |
 
 ### Anbietermaske Kategorie 
 ;Beispiel-Texte zur der Hilfe
@@ -70,6 +74,12 @@ In der folgenden Tabellen werden die Parameter und ob diese Bereits ein Basic Te
 | useredit.courseTopicQuestion | X |  | 
 | useredit.courseMainTopicQuestion | X |  | 
 | useredit.courseSubTopicQuestion | X |  | 
+
+### Anbietermaske Niveaustufe nach Kurs bearbeiten möglich
+;Niveaustufe nach Kurs bearbeiten möglich Ein-/Ausschalten
+| Parameter-Bezeichnung | Einschalten |
+| --- | --- |
+| useredit.niveaustufenStatus | useredit.niveaustufenStatus=1 |
 
 ### Anbietermaske Niveaustufe
 ;Beispielt-Texte zur Hauptfrage und Niveaustufenbezeichnungen und Empfehlungestext
