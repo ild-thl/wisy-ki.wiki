@@ -31,6 +31,9 @@ account_apikey = X0IDXFub061ASd9tpvYZ4U1gCE721
 ; Portal spezifische Language Strings / Texte im Scout
 scout.langFilesDir = files/sh/scout/lang/
 
+; Pfad zu den Portalspezifische Anpassungen an den HTML Templates des Scouts
+scout.templatesDir = files/sh/templates/
+
 ; Kursempfehlungen
 scout.suggestMostSkillMatches = 1
 scout.suggestTopClusterMatches = 1
