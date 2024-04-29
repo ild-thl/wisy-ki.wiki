@@ -16,7 +16,7 @@ In der folgenden Tabellen werden die Parameter und ob diese Bereits ein Basic Te
 ### Anbietermaske Stichwortvorschläge direkt ohne Redaktion speichern
 ;Stichwortvorschläge direkt ohne Redaktion speichern
 | Parameter-Bezeichnung | direkt speichern | redaktion schaut drauf |
-| --- | --- |
+| --- | --- | --- |
 | useredit.suggestionKompetenzen | useredit.suggestionKompetenzen=0 | useredit.suggestionKompetenzen=1 |
 
 ### Anbietermaske Kategorie 
