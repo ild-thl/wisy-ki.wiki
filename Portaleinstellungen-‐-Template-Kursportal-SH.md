@@ -56,6 +56,11 @@ scout.showOpenCookieButton = 1
 
 ; scout.logo muss mit einem gültigen Pfad zu einem Logo definiert werden, das im Scout Header dargestellt wird.
 scout.logo = files/sh/responsiv/img/kursportal-sh-logo.png
+; Anpassbarer Link für das Logo des Scouts. Standardmäßig wird auf die Homepage des Portals verlinkt. Alternativ könnte mit folgender Zeile auf den ersten Schritt des Scouts verwiesen werden.
+;scout.logoLink = /scout?step=0
+
+; Wenn der folgende Parameter gesetzt ist, wird im Scout ein Link zu einem externen Feedbacktool angezeigt.
+scout.feedbackLink = https://de.surveymonkey.com/r/MBXP6T2
 
 ; In der Datei die bei scout.js genannt wird, kann das Standard-Verhalten des Scouts überschrieben werden, zum Beispiel um eizustellen welche Art von Schritten je Pfad angezeigt werden.
 scout.js = files/sh/module/2022/custom_scout.js
