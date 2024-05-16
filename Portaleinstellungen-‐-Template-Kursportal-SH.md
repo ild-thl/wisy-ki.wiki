@@ -64,7 +64,7 @@ scout.logo = files/sh/responsiv/img/kursportal-sh-logo.png
 ;scout.logoLink = /scout?step=0
 
 ; Wenn der folgende Parameter gesetzt ist, wird im Scout ein Link zu einem externen Feedbacktool angezeigt.
-scout.feedbackLink = https://de.surveymonkey.com/r/MBXP6T2
+scout.feedbackLink = https://forms.office.com/Pages/ResponsePage.aspx?id=mPcvi8q8gkaS3NOc6oL2YIMHv4itGkVKkUHcqisb_WNUOUxTVlBKUlFMWlUzVE5ZREJXQk1FRkUyWC4u
 
 ; In der Datei die bei scout.js genannt wird, kann das Standard-Verhalten des Scouts überschrieben werden, zum Beispiel um eizustellen welche Art von Schritten je Pfad angezeigt werden.
 scout.js = files/sh/module/2022/custom_scout.js
