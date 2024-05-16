@@ -34,6 +34,10 @@ scout.langFilesDir = files/sh/scout/lang/
 ; Pfad zu den Portalspezifische Anpassungen an den HTML Templates des Scouts
 scout.templatesDir = files/sh/templates/
 
+; Scout-Filter
+; Wenn manche dieser Filter nicht zur Verfügung stehen sollen, können die Namen der Filter aus der nachstehenden Liste ausgeschlossen werden.
+; scout.activeFilters = CoursemodeFilter, LocationFilter, DurationFilter, FundingFilter, PriceFilter, DegreeFilter, TimeofdayFilter
+
 ; Kursempfehlungen
 scout.suggestMostSkillMatches = 1
 scout.suggestTopClusterMatches = 1
