@@ -10,7 +10,7 @@ core=ki
 ; API-Key für die Durchführung von Cron-Jobs wie der maschinellen Annotation von Kompetenzen.
 wisykiapikey=8lFbHdfWiVJvV4XA2o7RZPDioIwq9sWv
 
-;portal.inframe = 1 fuer Invite-Toolcheck
+;portal.inframe = 1 fuer Invite-Toolcheck aktiv, erlaubt die Einbettung des Portals als IFrame in andere Seiten.
 
 ; Die ESCO-Version die als Basis für Autocomplete-Empfehlungen dienen soll.
 esco.version = v1.1.2
