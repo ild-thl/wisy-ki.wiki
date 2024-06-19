@@ -77,9 +77,9 @@ In der folgenden Tabellen werden die Parameter und ob diese Bereits ein Basic Te
 
 ### Anbietermaske Niveaustufe nach Kurs bearbeiten möglich
 ;Niveaustufe nach Kurs bearbeiten möglich Ein-/Ausschalten
-| Parameter-Bezeichnung | Einschalten |
-| --- | --- |
-| useredit.niveaustufenStatus | useredit.niveaustufenStatus=1 |
+| Parameter-Bezeichnung | Einschalten | Ausschalten |
+| --- | --- | --- |
+| useredit.niveaustufenEdit | useredit.niveaustufenEdit=1 | useredit.niveaustufenEdit=0 |
 
 ### Anbietermaske Niveaustufe
 ;Beispielt-Texte zur Hauptfrage und Niveaustufenbezeichnungen und Empfehlungestext
@@ -109,6 +109,12 @@ In der folgenden Tabellen werden die Parameter und ob diese Bereits ein Basic Te
 | useredit.keywordSuggestionEscoExample | X |  |
 | useredit.keywordSuggestionEscoQuestion | X |  |
 
+### Anbietermaske Lernform/Unterrichtsart nach Kurs bearbeiten möglich
+;Lernform/Unterrichtsart nach Kurs bearbeiten möglich Ein-/Ausschalten
+| Parameter-Bezeichnung | Einschalten | Ausschalten |
+| --- | --- | --- |
+| useredit.lernformEdit | useredit.lernformEdit=1 | useredit.lernformEdit=0 |
+
 ### Anbietermaske Lernform/Unterrichtsart
 ;Beispielt-Texte zur Hilfe
 | Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
@@ -119,6 +125,12 @@ In der folgenden Tabellen werden die Parameter und ob diese Bereits ein Basic Te
 | Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
 | --- | --- | --- |
 | useredit.learningformQuestion | X |  | 
+
+### Anbietermaske Förderungen nach Kurs bearbeiten möglich
+;Förderungen nach Kurs bearbeiten möglich Ein-/Ausschalten
+| Parameter-Bezeichnung | Einschalten | Ausschalten |
+| --- | --- | --- |
+| useredit.foerderungenEdit | useredit.foerderungenEdit=1 | useredit.foerderungenEdit=0 |
 
 ### Anbietermaske Förderungen
 ;Beispielt-Texte zur Hilfe
@@ -137,8 +149,3 @@ In der folgenden Tabellen werden die Parameter und ob diese Bereits ein Basic Te
 | --- | --- |
 | useredit.nachrichtRedaktion | useredit.nachrichtRedaktion=1 |
 
-### Anbietermaske Durchführung 
-;Durchführungs-URL Button-Bezeichnung für die Anbieter festlegen
-| Parameter-Bezeichnung | Basic Text vorhanden und kann geändert werden | Text kann gesetzt werden |
-| --- | --- | --- |
-| useredit.KursUrlTitel| X |  | 
