@@ -19,9 +19,9 @@
 
 ## Beschreibung
 
-Der Corn-Job nutzt den /chatsearcher Endpunkt um Kompetenzen basierend auf der Kursbeschreibung zu generieren.
+Der Corn-Job nutzt den /chatsearch Endpunkt um Kompetenzen basierend auf der Kursbeschreibung zu generieren.
 Dieser Endpunkt nutzt ein OPENAI Sprachmodell um die Lernziele aus dem Beschreibungstext zu extrahieren.
-Daher wird ein OPENAI API Key benötigt, um die voll Funktionalität des /chatsearcher Endpunktes nutzen zu können.
+Daher wird ein OPENAI API Key benötigt, um die voll Funktionalität des /chatsearch Endpunktes nutzen zu können.
 Der API Key muss in der admin/config/config.inc.php folgendermaßen kofiguriert werden:
 
 ```
@@ -29,7 +29,7 @@ define('OPENAI_API_KEY', 'myopenapikey');
 ```
 
 Wenn der API_Key nicht existiert, wird eine einfache Vektor-suche an der vollen Kursbeschreibung durchgeführt. 
-Die Vorteile /chatsearcher ohne API-Key zu nutzen sind, dass hierbei keine witeren Kosten anfallen und dass die Antwortzeit des Endpunktes wesentlich kürzer ist als mit LO-Extraktion. Dafür ist die Qualität der Ergebnisse in der Regel weniger passgenau.
+Die Vorteile /chatsearch ohne API-Key zu nutzen sind, dass hierbei keine witeren Kosten anfallen und dass die Antwortzeit des Endpunktes wesentlich kürzer ist als mit LO-Extraktion. Dafür ist die Qualität der Ergebnisse in der Regel weniger passgenau.
 
 # Erstellung/Aktualisierung der Vektor-Embeddings für Kurse
 
@@ -61,7 +61,7 @@ ALTER TABLE `kurse_embedding`
   ADD KEY `date_modified` (`date_modified`);
 ```
 
-Der CronJob frägt für alle Kurse die dem folgenden Statement entsprechen ein Vektor-Embedding vom KI-Server an und speichert diese in der Datenbank.
+Der CronJob fragt für alle Kurse die dem folgenden Statement entsprechen ein Vektor-Embedding vom KI-Server an und speichert diese in der Datenbank.
 
 ```
 WHERE k.freigeschaltet IN (1, 4) -- Freigegebene oder dauerhafte Kurse
